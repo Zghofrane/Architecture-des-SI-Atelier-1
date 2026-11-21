@@ -8,6 +8,7 @@ import org.hibernate.annotations.AnyDiscriminatorImplicitValues;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.time.LocalDate;
+import java.util.List;
 
 @Entity
 @Getter
@@ -16,7 +17,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @ToString
 @Builder
-
+@FieldDefaults (level = AccessLevel.PRIVATE)
 public class client {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -27,4 +28,7 @@ public class client {
     private String email;
     private String telephone;
     private String numPermis;
+    @OneToMany(mappedBy = "client")
+    List<reservation>reservations;
+
 }

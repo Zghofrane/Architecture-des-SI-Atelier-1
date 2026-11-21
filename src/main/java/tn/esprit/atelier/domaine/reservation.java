@@ -24,6 +24,11 @@ public class reservation {
     private LocalDate dateFin;
     @Enumerated(value = EnumType.STRING)
     private StatusResrvation status;
-
+@ManyToOne
+    vehicule vehicule;
+@ManyToOne
+    client client;
+@OneToOne
+contrat contrat;
 
 }

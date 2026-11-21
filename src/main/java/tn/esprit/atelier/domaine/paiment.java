@@ -24,4 +24,6 @@ public class paiment {
     private LocalDate datePaiement;
     @Enumerated(value = EnumType.STRING)
     private ModePaiement modePaiement;
+    @ManyToOne //le fils peut avoir le cascade
+    contrat contrat;
 }

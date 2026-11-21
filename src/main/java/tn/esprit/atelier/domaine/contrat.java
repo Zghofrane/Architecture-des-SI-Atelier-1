@@ -7,6 +7,7 @@ import org.hibernate.annotations.AnyDiscriminatorImplicitValues;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.Set;
 
 @Entity
 @Getter
@@ -23,4 +24,9 @@ public class contrat {
     private LocalDate dateSignateure;
     private BigDecimal montantTotale;
     private Boolean valide;
+    @OneToMany(mappedBy = "contrat" , cascade = CascadeType.ALL)
+    Set<paiment>paiments;
+    @OneToOne
+    reservation reservation;
+
 }

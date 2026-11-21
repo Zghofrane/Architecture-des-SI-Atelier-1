@@ -1,0 +1,59 @@
+package tn.esprit.atelier.web.controller;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.web.bind.annotation.*;
+import tn.esprit.atelier.domaine.vehicule;
+import tn.esprit.atelier.service.IVehiculeService;
+import lombok.RequiredArgsConstructor;
+
+import java.util.List;
+@Tag(name="vehiculeGhofrane",description="gestion:vehicule")
+
+
+@RestController
+@RequiredArgsConstructor
+
+@RequestMapping("vehicules")
+public class VehiculeController {
+    private final IVehiculeService iVehiculeService;
+    @Operation(summary ="ajouter des voiture")
+    @PostMapping("add")
+    vehicule createVehicule(@RequestBody vehicule vehicule){
+        return iVehiculeService.addVehicule(vehicule);
+    }
+    @Operation(summary ="lister les voiture")
+    @GetMapping("{idVehicule}")
+    vehicule getVehicule(@PathVariable Long idVehicule){
+        return iVehiculeService.getVehicule(idVehicule);
+    }
+    @Operation(summary ="mise a jour des voiture")
+    @PutMapping("{id}")
+    vehicule updateVehicule(Long id ,@RequestBody vehicule vehicule){return iVehiculeService.updateVehicule(id, vehicule);}
+    @Operation(summary =" supprimer des voiture")
+    @DeleteMapping("{id}")
+void supprimerVehcule(@PathVariable Long id){iVehiculeService.deleteVehicule(id);}
+    @Operation(summary ="lister tous les voiture")
+    @GetMapping
+    List<vehicule> afficheAll(){return iVehiculeService.getAll();}
+    @PutMapping("{idVehicule}/{idAgence}")
+    vehicule assignToagence(@PathVariable Long idVehicule, @PathVariable Long idAgence)
+    {
+    return iVehiculeService.affectagence(idVehicule,idAgence);
+    }
+
+    @PutMapping("{idVehicule}/equipment/{idEquipment}")
+    vehicule assignToequibment(@PathVariable Long idVehicule, @PathVariable Long idEquipment)
+    {
+        return iVehiculeService.affectationEquibment(idVehicule,idEquipment);
+    }
+
+    @PutMapping("{idVehicule}/agence/unassign")
+    vehicule unassignAgence(@PathVariable Long idVehicule) {
+        return iVehiculeService.desaffecterAgence(idVehicule);
+    }
+
+    @PutMapping("{idVehicule}/equipment/{idEquipment}/unassign")
+    vehicule unassignEquipment(@PathVariable Long idVehicule, @PathVariable Long idEquipment) {
+        return iVehiculeService.desaffecterEquipment(idVehicule, idEquipment);
+    }
+}

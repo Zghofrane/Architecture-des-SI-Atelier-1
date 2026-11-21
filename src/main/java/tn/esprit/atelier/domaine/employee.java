@@ -23,6 +23,8 @@ public class employee {
     private String prenom;
     @Enumerated(value = EnumType.STRING)
     private RoleEmployee role;
+@ManyToOne
+    Agence agence;
 
 
 

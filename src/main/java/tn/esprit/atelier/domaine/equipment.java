@@ -2,10 +2,7 @@ package tn.esprit.atelier.domaine;
 import jakarta.persistence.*;
 import lombok.*;
 
-import lombok.experimental.FieldDefaults;
-import org.hibernate.annotations.AnyDiscriminatorImplicitValues;
-
-import java.math.BigDecimal;
+import java.util.Set;
 
 @Entity
 @Getter
@@ -15,9 +12,11 @@ import java.math.BigDecimal;
 @ToString
 @Builder
 
-public class equibment {
+public class equipment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idEquibment;
     private String libelle;
+    @ManyToMany(mappedBy = "equipments")
+    Set<vehicule> vehicules;
 }

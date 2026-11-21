@@ -1,9 +1,14 @@
 package tn.esprit.atelier.domaine;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
 import lombok.experimental.FieldDefaults;
 import java.math.BigDecimal;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 @Entity
 @Getter
 @Setter
@@ -32,4 +37,21 @@ public class vehicule {
    // @Column(nullable = false, length = 20)
     private StatutVehicule statut;
 
+    @ManyToOne
+    Agence  agence;
+    @ManyToMany
+    Set<equipment> equipments=new HashSet<>();
+
+    @OneToMany(mappedBy = "vehicule")
+    List<reservation> reservations;
+
+
+
+    /*@OneToMany
+    {
+        List<Maintenance> maintenances;
+    }*/
+        //unidirectioinelle donc veichule can not see the maintenance
+        //one to many ->table association (unidirectionelle) many to many ->table assocition le rest cle etrangere
+        //ili 3ando il many howa il parent
 }
