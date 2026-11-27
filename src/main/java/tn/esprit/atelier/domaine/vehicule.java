@@ -39,7 +39,7 @@ public class vehicule {
 
     @ManyToOne
     Agence  agence;
-    @ManyToMany
+    @ManyToMany(cascade = CascadeType.ALL)
     Set<equipment> equipments=new HashSet<>();
 
     @OneToMany(mappedBy = "vehicule")

@@ -56,4 +56,8 @@ void supprimerVehcule(@PathVariable Long id){iVehiculeService.deleteVehicule(id)
     vehicule unassignEquipment(@PathVariable Long idVehicule, @PathVariable Long idEquipment) {
         return iVehiculeService.desaffecterEquipment(idVehicule, idEquipment);
     }
+    @PostMapping ("add-and-assign/{idAgence}")
+    vehicule addVehiculeAndAssignToAgence(@RequestBody vehicule vehicule, @PathVariable Long idAgence) {
+        return iVehiculeService.addvehiculeandassignToagence(vehicule, idAgence);
+    }
 }

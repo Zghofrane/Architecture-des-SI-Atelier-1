@@ -14,4 +14,6 @@ public interface IVehiculeService {
     vehicule affectationEquibment(Long idVehicule, Long idEquibment);
     vehicule desaffecterAgence(Long idVehicule);
     vehicule desaffecterEquipment(Long idVehicule, Long idEquipment);
+   vehicule addvehiculeandassignToagence(vehicule vehicule, Long idAgence);
+
 }

@@ -80,6 +80,16 @@ public class VehiculeService implements IVehiculeService {
         return iVehiculeRepository.save(vehicule);
     }
 
-    ;
+    @Override
+    public vehicule addvehiculeandassignToagence(vehicule vehicule, Long idAgence) {
+        Agence agence = iagenceRepository.findById(idAgence)
+                .orElseThrow(() -> new EntityNotFoundException("agence not found"));
+        vehicule.setAgence(agence);
+        iVehiculeRepository.save(vehicule);
+        return null;
+    }
+
+
+
 
 }
