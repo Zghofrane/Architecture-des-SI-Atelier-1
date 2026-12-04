@@ -1,7 +1,10 @@
 package tn.esprit.atelier.service;
 
+import tn.esprit.atelier.domaine.CategorieVehicule;
 import tn.esprit.atelier.domaine.vehicule;
+import tn.esprit.atelier.web.dto.vehiculeDTO;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface IVehiculeService {
@@ -15,5 +18,9 @@ public interface IVehiculeService {
     vehicule desaffecterAgence(Long idVehicule);
     vehicule desaffecterEquipment(Long idVehicule, Long idEquipment);
    vehicule addvehiculeandassignToagence(vehicule vehicule, Long idAgence);
+    //vehiculeDTO TOdto(vehicule vehicule);
+    vehiculeDTO getvehiculeDTO(Long idVehicule);
+    List<vehicule> afficherVehiculeParCategorie(CategorieVehicule categorie);
 
+    List<vehicule> affichierVehiculeParCategorieAndTarif(CategorieVehicule categorie, BigDecimal tarifJournalierAfter, BigDecimal tarifJournalierBefore);
 }

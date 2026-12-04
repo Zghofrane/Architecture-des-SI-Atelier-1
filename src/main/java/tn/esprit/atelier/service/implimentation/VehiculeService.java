@@ -4,13 +4,17 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.atelier.domaine.Agence;
+import tn.esprit.atelier.domaine.CategorieVehicule;
 import tn.esprit.atelier.domaine.equipment;
 import tn.esprit.atelier.domaine.vehicule;
 import tn.esprit.atelier.repository.IVehiculeRepository;
 import tn.esprit.atelier.repository.IagenceRepository;
 import tn.esprit.atelier.repository.iEquipmentRepository;
 import tn.esprit.atelier.service.IVehiculeService;
+import tn.esprit.atelier.web.dto.vehiculeDTO;
+import tn.esprit.atelier.web.mapper.IvehiculeMapper;
 
+import java.math.BigDecimal;
 import java.util.List;
 @Service
 @RequiredArgsConstructor
@@ -18,7 +22,7 @@ public class VehiculeService implements IVehiculeService {
     private final IVehiculeRepository iVehiculeRepository; //viculerepo est une bean de java
     private final IagenceRepository iagenceRepository;
     private final iEquipmentRepository iEquipmentRepository;
-
+private final IvehiculeMapper iVehiculeMapper;
     @Override
     public vehicule addVehicule(vehicule vehicule) {
         return iVehiculeRepository.save(vehicule);
@@ -89,7 +93,28 @@ public class VehiculeService implements IVehiculeService {
         return null;
     }
 
+    /*@Override
+    public vehiculeDTO TOdto(vehicule vehicule) {
+        vehiculeDTO dto = new vehiculeDTO();
+        dto.setMarque(vehicule.getMarque());
+        dto.setModele(vehicule.getModele());
+        dto.setImmatriculation(vehicule.getImmatriculation());
+        return dto;
+    }*/
 
-
+    @Override
+    public vehiculeDTO getvehiculeDTO(Long idVehicule) {
+        vehicule vehicule = iVehiculeRepository.findById(idVehicule).orElseThrow(() -> new EntityNotFoundException("vehicule not found"));
+        return iVehiculeMapper.toDto(vehicule);
+    }
+    @Override
+    public List<vehicule> afficherVehiculeParCategorie(CategorieVehicule categorie)
+    {
+        return iVehiculeRepository.findByCategorie(categorie);
+    }
+    @Override
+    public List<vehicule> affichierVehiculeParCategorieAndTarif(CategorieVehicule categorie, BigDecimal tarifJournalierAfter, BigDecimal tarifJournalierBefore){
+        return iVehiculeRepository.findByCategorieAndTarifJournalierBetween(categorie,tarifJournalierAfter,tarifJournalierBefore);
+    }
 
 }

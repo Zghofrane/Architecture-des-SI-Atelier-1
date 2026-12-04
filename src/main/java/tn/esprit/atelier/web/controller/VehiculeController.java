@@ -2,10 +2,13 @@ package tn.esprit.atelier.web.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.atelier.domaine.CategorieVehicule;
 import tn.esprit.atelier.domaine.vehicule;
 import tn.esprit.atelier.service.IVehiculeService;
 import lombok.RequiredArgsConstructor;
+import tn.esprit.atelier.web.dto.vehiculeDTO;
 
+import java.math.BigDecimal;
 import java.util.List;
 @Tag(name="vehiculeGhofrane",description="gestion:vehicule")
 
@@ -60,4 +63,18 @@ void supprimerVehcule(@PathVariable Long id){iVehiculeService.deleteVehicule(id)
     vehicule addVehiculeAndAssignToAgence(@RequestBody vehicule vehicule, @PathVariable Long idAgence) {
         return iVehiculeService.addvehiculeandassignToagence(vehicule, idAgence);
     }
+    @GetMapping("/getdto/{idVehicule}")
+    vehiculeDTO getVehiculeDTO(@PathVariable Long idVehicule) {
+        return iVehiculeService.getvehiculeDTO(idVehicule);
+    }
+    @GetMapping("/listerVehiculeParCategorie/{categorie}")
+            List<vehicule>listerVehiculeParCategorie(@PathVariable CategorieVehicule categorie)
+    {return iVehiculeService.afficherVehiculeParCategorie(categorie);
+    }
+    @GetMapping("/listerVehiculeParCategorieandtarif/{categorie,tarifJournalierAfter,tarifJournalierBefore}")
+    List<vehicule> affichierVehiculeParCategorieAndTarif(@PathVariable CategorieVehicule categorie,@PathVariable BigDecimal tarifJournalierAfter,@PathVariable BigDecimal tarifJournalierBefore){
+        return iVehiculeService.affichierVehiculeParCategorieAndTarif(categorie,tarifJournalierAfter,tarifJournalierBefore);
+    }
 }
+
+
